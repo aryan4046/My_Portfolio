@@ -16,7 +16,7 @@ export const PROFILE = {
   portraitUrl: "/aryan-portrait.jpg",
   hasPortrait: true,
   githubUrl: "https://github.com/aryan4046",
-  instagramUrl: "https://www.instagram.com/_aryansamani",
+  instagramUrl: "https://www.instagram.com/aryan_ptl_03",
   linkedinUrl: LINKEDIN_URL,
 };
 
@@ -335,7 +335,7 @@ export const CONTACT = {
   email: "aryansamani4046@gmail.com",
   location: "Ahmedabad, India",
   githubUrl: "https://github.com/aryan4046",
-  instagramUrl: "https://www.instagram.com/_aryansamani",
+  instagramUrl: "https://www.instagram.com/aryan_ptl_03",
   linkedinUrl: LINKEDIN_URL,
   resumeUrl: PROFILE.resumeUrl,
 };

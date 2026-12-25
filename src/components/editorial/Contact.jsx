@@ -146,7 +146,7 @@ const Contact = () => {
                   Instagram
                 </span>
                 <span className="font-sans text-sm sm:text-base text-cream group-hover:text-accent transition-colors inline-flex items-center gap-1.5">
-                  @_aryansamani
+                  @aryan_ptl_03
                   <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">↗</span>
                 </span>
               </a>
