@@ -1,98 +1,42 @@
-import { BrowserRouter } from "react-router-dom";
-
-import {
-  About,
-  Contact,
-  Hero,
-  Navbar,
-  Tech,
-  Works,
-  StarsCanvas,
-  CanvasCursor,
-  AntigravityBackground, // Add this
-} from "./components";
+import { MotionConfig } from "framer-motion";
+import MotionChrome from "./components/editorial/MotionChrome";
+import Navbar from "./components/editorial/Navbar";
+import Hero from "./components/editorial/Hero";
+import ProofStrip from "./components/editorial/ProofStrip";
+import Projects from "./components/editorial/Projects";
+import Statement from "./components/editorial/Statement";
+import Skills from "./components/editorial/Skills";
+import About from "./components/editorial/About";
+import Contact from "./components/editorial/Contact";
+import Footer from "./components/editorial/Footer";
 
 const App = () => {
   return (
-    <BrowserRouter>
-      <div className="relative z-0 bg-primary overflow-x-hidden">
-        <AntigravityBackground />
-        <StarsCanvas />
-        <CanvasCursor />
-        {/* HERO SECTION */}
-        <div className="relative">
-          <Navbar />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-bg text-cream overflow-x-clip">
+        <a
+          href="#work"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-bg"
+        >
+          Skip to content
+        </a>
+
+        <MotionChrome />
+        <Navbar />
+
+        <main className="relative z-10">
           <Hero />
-        </div>
-
-        {/* OTHER SECTIONS */}
-        <About />
-        <Tech />
-        <Works />
-
-        {/* CONTACT SECTION */}
-        <div className="relative z-0">
+          <ProofStrip />
+          <Projects />
+          <Statement />
+          <Skills />
+          <About />
           <Contact />
-        </div>
-        {/* FOOTER */}
-        <footer className="w-full py-8 mt-20 border-t border-white/10 bg-primary">
-          <div className="max-w-7xl mx-auto px-6 flex flex-col gap-6 items-center text-sm text-secondary">
+        </main>
 
-            {/* Top Line */}
-            <div className="flex flex-wrap justify-center gap-6">
-
-              <span>
-                📧{" "}
-                <a
-                  href="mailto:aryansamani4046@gmail.com"
-                  className="hover:text-white transition"
-                >
-                  aryansamani4046@gmail.com
-                </a>
-              </span>
-
-              <span>
-                📞{" "}
-                <a
-                  href="tel:+919879072148"
-                  className="hover:text-white transition"
-                >
-                  +91-9879072148
-                </a>
-              </span>
-
-              <span>📍 Ahmedabad, India</span>
-
-              <a
-                href="https://www.linkedin.com/in/your-link"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-white transition"
-              >
-                🔗 LinkedIn
-              </a>
-
-              <a
-                href="https://github.com/aryan4046"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-white transition"
-              >
-                💻 GitHub
-              </a>
-            </div>
-
-            {/* Bottom Line */}
-            <div className="text-xs text-gray-500 text-center">
-              © {new Date().getFullYear()} Aryan Samani · Built with React & Three.js
-            </div>
-
-          </div>
-        </footer>
-
-
+        <Footer />
       </div>
-    </BrowserRouter>
+    </MotionConfig>
   );
 };
 
