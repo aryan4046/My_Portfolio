@@ -312,9 +312,11 @@ const GeovisionLive = ({ isHovered }) => {
   const { ref, phase, reducedMotion } = useLoopPhase(6, 900, isHovered);
 
   const pins = [
-    { cx: 96, cy: 84, color: "#FF5A1F", step: 1 },
+    { cx: 74, cy: 62, color: "#FF5A1F", step: 1 },
+    { cx: 132, cy: 88, color: "#FFC93C", step: 1 },
     { cx: 186, cy: 112, color: "#00A896", step: 2 },
-    { cx: 142, cy: 48, color: "#F5EFE3", step: 3 },
+    { cx: 158, cy: 42, color: "#F5EFE3", step: 3 },
+    { cx: 52, cy: 122, color: "#00C2A8", step: 3 },
   ];
 
   const bars = [
@@ -331,30 +333,49 @@ const GeovisionLive = ({ isHovered }) => {
       aria-label="Geovision live map preview with location pins dropping in, orange and teal heat zones pulsing, a scanning sweep, and animated site-scoring bars for Population, Roads, and Competition"
     >
       {/* Map canvas */}
-      <div className="col-span-7 relative h-full rounded-xl border border-line/80 bg-[#0D0D0D] overflow-hidden">
+      <div className="col-span-7 relative h-full rounded-xl border border-line/80 bg-[#0E0E0E] overflow-hidden">
         <svg viewBox="0 0 240 160" className="h-full w-full" fill="none" aria-hidden="true">
-          {/* Heat zones */}
+          {/* Subtle city block rectangles */}
+          <rect x="16" y="18" width="38" height="26" rx="3" fill="#F5EFE3" fillOpacity="0.045" />
+          <rect x="64" y="20" width="44" height="24" rx="3" fill="#F5EFE3" fillOpacity="0.04" />
+          <rect x="168" y="16" width="52" height="30" rx="3" fill="#F5EFE3" fillOpacity="0.045" />
+          <rect x="18" y="88" width="36" height="48" rx="3" fill="#F5EFE3" fillOpacity="0.04" />
+          <rect x="116" y="122" width="46" height="26" rx="3" fill="#F5EFE3" fillOpacity="0.045" />
+
+          {/* Heat zones — filling left, center, and right */}
           <motion.circle
-            cx="96"
-            cy="84"
-            r="48"
+            cx="74"
+            cy="62"
+            r="44"
             fill="#FF5A1F"
-            animate={{ fillOpacity: phase >= 1 ? [0.12, 0.24, 0.14] : 0.04 }}
+            animate={{ fillOpacity: phase >= 1 ? [0.16, 0.28, 0.18] : 0.08 }}
             transition={{ duration: 2.2, repeat: reducedMotion ? 0 : Infinity }}
+          />
+          <motion.circle
+            cx="132"
+            cy="88"
+            r="40"
+            fill="#FFC93C"
+            animate={{ fillOpacity: phase >= 1 ? [0.1, 0.2, 0.12] : 0.05 }}
+            transition={{ duration: 2.6, repeat: reducedMotion ? 0 : Infinity }}
           />
           <motion.circle
             cx="186"
             cy="112"
-            r="44"
+            r="46"
             fill="#00A896"
-            animate={{ fillOpacity: phase >= 2 ? [0.14, 0.26, 0.16] : 0.04 }}
+            animate={{ fillOpacity: phase >= 2 ? [0.16, 0.28, 0.18] : 0.08 }}
             transition={{ duration: 2.4, repeat: reducedMotion ? 0 : Infinity }}
           />
 
-          {/* Road network */}
-          <path d="M0 116 Q75 88 145 104 T240 62" stroke="#F5EFE3" strokeOpacity="0.24" strokeWidth="1.8" />
-          <path d="M36 0 L108 160" stroke="#F5EFE3" strokeOpacity="0.16" strokeWidth="1.3" />
-          <path d="M168 0 L144 160" stroke="#F5EFE3" strokeOpacity="0.16" strokeWidth="1.3" />
+          {/* Dense road network */}
+          <path d="M0 118 Q75 90 145 104 T240 60" stroke="#F5EFE3" strokeOpacity="0.32" strokeWidth="2" />
+          <path d="M0 44 Q80 62 155 46 T240 34" stroke="#F5EFE3" strokeOpacity="0.22" strokeWidth="1.4" />
+          <path d="M36 0 L108 160" stroke="#F5EFE3" strokeOpacity="0.2" strokeWidth="1.5" />
+          <path d="M104 0 L86 160" stroke="#F5EFE3" strokeOpacity="0.16" strokeWidth="1.2" strokeDasharray="4 4" />
+          <path d="M168 0 L144 160" stroke="#F5EFE3" strokeOpacity="0.22" strokeWidth="1.6" />
+          <path d="M214 0 L194 160" stroke="#F5EFE3" strokeOpacity="0.15" strokeWidth="1.2" />
+          <path d="M0 84 H240" stroke="#F5EFE3" strokeOpacity="0.16" strokeWidth="1.2" strokeDasharray="3 5" />
 
           {/* Dropping location pins with ripples */}
           {pins.map((pin, idx) => {
@@ -549,33 +570,33 @@ const SmartCardOcrLive = ({ isHovered }) => {
       role="img"
       aria-label="SmartCard AI OCR live scan preview with glowing scan line sweeping over a smart card and extracted Name, ID, and Valid rows completing with Extraction complete"
     >
-      <div className="flex-1 min-h-0 grid grid-cols-12 gap-3 items-center">
-        {/* Card inside orange scan corners */}
-        <div className="col-span-6 relative p-2.5">
-          <span className="absolute top-0 left-0 h-3.5 w-3.5 border-t-2 border-l-2 border-accent" aria-hidden="true" />
-          <span className="absolute top-0 right-0 h-3.5 w-3.5 border-t-2 border-r-2 border-accent" aria-hidden="true" />
-          <span className="absolute bottom-0 left-0 h-3.5 w-3.5 border-b-2 border-l-2 border-accent" aria-hidden="true" />
-          <span className="absolute bottom-0 right-0 h-3.5 w-3.5 border-b-2 border-r-2 border-accent" aria-hidden="true" />
+      <div className="flex-1 min-h-0 grid grid-cols-12 gap-3.5 items-center">
+        {/* Card inside orange scan corners — brighter & fuller */}
+        <div className="col-span-6 relative p-2">
+          <span className="absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-accent" aria-hidden="true" />
+          <span className="absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-accent" aria-hidden="true" />
+          <span className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-accent" aria-hidden="true" />
+          <span className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-accent" aria-hidden="true" />
 
-          <div className="relative w-full aspect-[1.58/1] rounded-lg border border-cream/30 bg-[#181818] p-2.5 flex flex-col justify-between overflow-hidden">
+          <div className="relative w-full aspect-[1.52/1] rounded-lg border border-cream/45 bg-gradient-to-br from-[#232323] to-[#1A1A1A] p-3 flex flex-col justify-between overflow-hidden shadow-[0_8px_24px_-12px_rgba(255,90,31,0.35)]">
             <div className="flex items-center justify-between">
-              <span className="h-3.5 w-5 rounded-sm border border-teal/70 bg-teal/20" />
-              <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-cream-subtle">
-                CARD
+              <span className="h-4 w-6 rounded-sm border border-teal bg-teal/30" />
+              <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-cream/85">
+                ID CARD
               </span>
             </div>
 
-            <div className="space-y-1.5">
-              <div className={`h-1.5 w-3/4 rounded-full transition-colors duration-300 ${phase >= 1 ? "bg-teal" : "bg-cream/40"}`} />
-              <div className={`h-1.5 w-1/2 rounded-full transition-colors duration-300 ${phase >= 2 ? "bg-accent" : "bg-cream/25"}`} />
-              <div className={`h-1.5 w-2/3 rounded-full transition-colors duration-300 ${phase >= 3 ? "bg-teal/80" : "bg-cream/20"}`} />
+            <div className="space-y-2">
+              <div className={`h-2 w-4/5 rounded-full transition-colors duration-300 ${phase >= 1 ? "bg-teal" : "bg-cream/55"}`} />
+              <div className={`h-2 w-3/5 rounded-full transition-colors duration-300 ${phase >= 2 ? "bg-accent" : "bg-cream/40"}`} />
+              <div className={`h-2 w-3/4 rounded-full transition-colors duration-300 ${phase >= 3 ? "bg-teal/90" : "bg-cream/35"}`} />
             </div>
 
             {/* Repeated glowing scan line */}
             {!reducedMotion && (
               <motion.div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 h-[2px] bg-accent shadow-[0_0_12px_rgba(255,90,31,0.95)]"
+                className="pointer-events-none absolute inset-x-0 h-[2.5px] bg-accent shadow-[0_0_14px_rgba(255,90,31,0.95)]"
                 animate={{ top: ["6%", "92%", "6%"] }}
                 transition={{ duration: isHovered ? 1.8 : 2.6, repeat: Infinity, ease: "easeInOut" }}
               />
@@ -583,29 +604,31 @@ const SmartCardOcrLive = ({ isHovered }) => {
           </div>
         </div>
 
-        {/* Extracted field rows */}
-        <div className="col-span-6 flex flex-col gap-1.5">
+        {/* Extracted field rows — brighter & higher contrast */}
+        <div className="col-span-6 flex flex-col gap-2">
           {fields.map((field) => {
             const done = phase >= field.step;
             return (
               <motion.div
                 key={field.label}
                 animate={{
-                  opacity: done ? 1 : 0.4,
-                  x: done ? 0 : 6,
+                  opacity: done ? 1 : 0.65,
+                  x: done ? 0 : 4,
                 }}
                 transition={{ duration: 0.3 }}
-                className={`rounded-lg border px-3 py-1.5 flex items-center justify-between ${
-                  done ? "border-teal/45 bg-[#161E1D]" : "border-line bg-[#161616]"
+                className={`rounded-lg border px-3 py-2 flex items-center justify-between ${
+                  done
+                    ? "border-teal/65 bg-[#192927]"
+                    : "border-cream/25 bg-[#1D1D1D]"
                 }`}
               >
-                <span className="font-mono text-xs font-medium text-cream">
+                <span className="font-mono text-xs font-semibold text-cream">
                   {field.label}
                 </span>
                 {done ? (
-                  <span className="text-teal font-mono text-xs font-bold">✓</span>
+                  <span className="text-[#4AF2D8] font-mono text-xs font-bold">✓</span>
                 ) : (
-                  <span className="text-cream-subtle font-mono text-[10px]">…</span>
+                  <span className="text-cream-muted font-mono text-[10px]">…</span>
                 )}
               </motion.div>
             );

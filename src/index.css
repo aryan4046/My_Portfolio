@@ -351,10 +351,10 @@ div[id="certifications"] {
   animation: orbitGlowPulse 8.5s ease-in-out -2s infinite;
 }
 
-/* Portrait photo soft orange/teal glow + 6s slow zoom breathing (base scale 1.15 for clear face & shoulders) */
+/* Portrait photo soft orange/teal glow + 6s slow zoom breathing (base scale 1.2 for clear face & shoulders) */
 @keyframes portraitBreathe {
-  0%, 100% { transform: scale(1.15); }
-  50% { transform: scale(1.185); }
+  0%, 100% { transform: scale(1.2); }
+  50% { transform: scale(1.235); }
 }
 
 .portrait-breathe {

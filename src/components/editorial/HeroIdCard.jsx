@@ -131,7 +131,7 @@ const HeroIdCard = () => {
       initial={{ opacity: 0, y: 20, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.72, delay: 0.1, ease: EDITORIAL_EASE }}
-      className="lg:col-span-5 flex lg:justify-end"
+      className="lg:col-span-5 flex lg:justify-end lg:-mt-16"
     >
       <div
         ref={cardRef}
@@ -237,7 +237,7 @@ const HeroIdCard = () => {
                   src={PROFILE.portraitUrl}
                   alt={`Portrait of ${PROFILE.name}`}
                   onError={() => setImgFailed(true)}
-                  className="portrait-breathe h-full w-full object-cover object-[center_18%]"
+                  className="portrait-breathe h-full w-full object-cover object-[center_15%]"
                 />
               </motion.div>
             ) : (

@@ -119,7 +119,7 @@ const Hero = () => {
         </motion.div>
 
         {/* Main display heading */}
-        <div className="overflow-hidden mb-8 sm:mb-10">
+        <div className="overflow-hidden mb-5 sm:mb-7">
           <motion.h1
             initial={{ y: "28%", opacity: 0.15, clipPath: "inset(0 0 100% 0)" }}
             animate={{ y: "0%", opacity: 1, clipPath: "inset(0 0 0% 0)" }}

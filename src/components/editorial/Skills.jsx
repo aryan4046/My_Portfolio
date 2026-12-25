@@ -45,7 +45,7 @@ const Skills = () => {
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {SKILLS_GROUPS.map((group, idx) => {
             const style = ACCENT_MAP[group.accent];
             const spanClass =
@@ -56,7 +56,7 @@ const Skills = () => {
                 key={group.id}
                 delay={idx * 0.1}
                 y={22}
-                className={`${spanClass} rounded-2xl border border-line bg-surface p-6 sm:p-7 flex flex-col gap-6 transition-all duration-300 hover:-translate-y-1 ${style.border}`}
+                className={`${spanClass} h-full rounded-2xl border border-line bg-surface p-6 sm:p-7 flex flex-col gap-5 transition-all duration-300 hover:-translate-y-1 ${style.border}`}
               >
                 <div className="flex items-start justify-between gap-4 border-b border-line/70 pb-5">
                   <div>
@@ -79,7 +79,7 @@ const Skills = () => {
                 </div>
 
                 <ul
-                  className="flex flex-wrap gap-2.5"
+                  className="flex flex-wrap content-start gap-2.5 flex-1"
                   aria-label={`${group.title} skills`}
                 >
                   {group.skills.map((skill) => (
@@ -91,6 +91,11 @@ const Skills = () => {
                     </li>
                   ))}
                 </ul>
+
+                <div className="mt-auto pt-4 border-t border-line/60 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-cream-subtle">
+                  <span>{group.skills.length} Skills</span>
+                  <span className={style.text}>{group.title} Layer</span>
+                </div>
               </Reveal>
             );
           })}

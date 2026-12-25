@@ -212,13 +212,17 @@ const Projects = () => {
           </div>
         </Reveal>
 
-        {/* Animated Projects Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
-          aria-live="polite"
-        >
-          <AnimatePresence mode="popLayout">
+        {/* Animated Projects Grid — keyed per filter so single-card views sit directly under filters with zero gap */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeFilter}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+            aria-live="polite"
+          >
             {visibleProjects.map((project, idx) => {
               const isOddLast =
                 visibleProjects.length % 2 === 1 &&
@@ -232,8 +236,8 @@ const Projects = () => {
                 />
               );
             })}
-          </AnimatePresence>
-        </motion.div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

@@ -145,7 +145,8 @@ export const PROJECTS = [
     categoryLabel: "02 Think",
     pinnedLabel: "Pinned on GitHub",
     badge: null,
-    description: "AI OCR project for extracting information from smart cards.",
+    description:
+      "AI-powered visiting card scanner that extracts contact details using OCR and AI, supports English, Gujarati and Hindi, and automatically manages contacts with master Excel synchronization.",
     tags: ["Python", "AI", "OCR"],
     githubUrl: "https://github.com/aryan4046/SmartCard-AI-OCR-",
     liveUrl: null,
