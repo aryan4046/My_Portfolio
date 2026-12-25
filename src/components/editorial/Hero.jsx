@@ -127,6 +127,7 @@ const Hero = () => {
             className="display-tight text-cream text-[clamp(4.1rem,16vw,12.5rem)] tracking-[-0.02em] select-none"
           >
             PORTFOLIO<span className="text-accent">.</span>
+            <span className="sr-only"> — Aryan Samani</span>
           </motion.h1>
         </div>
 
