@@ -333,6 +333,8 @@ export const CONTACT = {
   description:
     "Open to entry-level Python, AI/ML, and Cloud opportunities, internships, and collaborative software projects.",
   email: "aryansamani4046@gmail.com",
+  phone: "+91 9879072148",
+  phoneHref: "tel:+919879072148",
   location: "Ahmedabad, India",
   githubUrl: "https://github.com/aryan4046",
   instagramUrl: "https://www.instagram.com/aryan_ptl_03",

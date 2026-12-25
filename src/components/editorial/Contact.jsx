@@ -122,6 +122,19 @@ const Contact = () => {
               </div>
 
               <a
+                href={CONTACT.phoneHref}
+                className="flex items-center justify-between py-4 group"
+              >
+                <span className="font-mono text-xs uppercase tracking-[0.16em] text-cream-subtle">
+                  Phone
+                </span>
+                <span className="font-sans text-sm sm:text-base text-cream group-hover:text-teal transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">
+                  {CONTACT.phone}
+                  <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">↗</span>
+                </span>
+              </a>
+
+              <a
                 href={CONTACT.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
