@@ -64,7 +64,7 @@
 /* Section anchor offset for sticky nav */
 section[id],
 div[id="certifications"] {
-  scroll-margin-top: 88px;
+  scroll-margin-top: 72px;
 }
 
 /* Subtle animated ambient glow drift */

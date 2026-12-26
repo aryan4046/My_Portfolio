@@ -5,10 +5,24 @@ import { NAV_LINKS, PROFILE } from "../../data/portfolio";
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState("work");
+  const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const firstSection = document.getElementById(NAV_LINKS[0]?.id);
+      if (firstSection && firstSection.getBoundingClientRect().top > window.innerHeight * 0.45) {
+        setActiveId("");
+        return;
+      }
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        const lastId = NAV_LINKS[NAV_LINKS.length - 1]?.id;
+        if (lastId) setActiveId(lastId);
+      }
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
@@ -23,16 +37,30 @@ const Navbar = () => {
 
     if (!elements.length || typeof IntersectionObserver === "undefined") return;
 
+    const visibleIds = new Set();
+
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleIds.add(entry.target.id);
+          } else {
+            visibleIds.delete(entry.target.id);
+          }
+        });
+
+        if (visibleIds.size > 0) {
+          const active = sectionIds.find((id) => visibleIds.has(id));
+          if (active) setActiveId(active);
+          return;
+        }
+
+        const firstEl = elements[0];
+        if (firstEl && firstEl.getBoundingClientRect().top > window.innerHeight * 0.45) {
+          setActiveId("");
         }
       },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -63,6 +91,7 @@ const Navbar = () => {
         {/* Brand */}
         <a
           href="#top"
+          onClick={() => setActiveId("")}
           className="inline-flex items-center gap-2.5 group whitespace-nowrap shrink-0"
           aria-label={`${PROFILE.name} — Back to top`}
         >
