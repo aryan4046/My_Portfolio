@@ -12,6 +12,14 @@ const CATEGORY_STYLES = {
 };
 
 const ProjectCard = ({ project, featuredWide = false, index = 0 }) => {
+  const isProjexly = project.id === "projexly" && Boolean(project.githubUrl);
+
+  const handleCardClick = (e) => {
+    if (!isProjexly) return;
+    if (e.target.closest("a, button")) return;
+    window.open(project.githubUrl, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <motion.article
       layout
@@ -25,8 +33,11 @@ const ProjectCard = ({ project, featuredWide = false, index = 0 }) => {
         layout: { type: "spring", stiffness: 280, damping: 30 },
       }}
       whileHover={{ y: -6 }}
+      onClick={isProjexly ? handleCardClick : undefined}
       className={`group flex flex-col ${
         featuredWide ? "md:col-span-2 md:grid md:grid-cols-12" : ""
+      } ${
+        isProjexly ? "cursor-pointer" : ""
       } rounded-2xl border border-line bg-surface overflow-hidden transition-[border-color,box-shadow] duration-300 hover:border-accent/70 hover:shadow-[0_18px_46px_-22px_rgba(255,90,31,0.5)]`}
     >
       {/* Visual container — consistent 16:10 live animated preview inside mini window chrome */}
@@ -40,7 +51,7 @@ const ProjectCard = ({ project, featuredWide = false, index = 0 }) => {
           number={project.number}
           title={project.title}
           categoryLabel={project.categoryLabel}
-          href={project.liveUrl || project.githubUrl}
+          href={isProjexly ? project.githubUrl : project.liveUrl || project.githubUrl}
         />
       </div>
 
@@ -70,7 +81,18 @@ const ProjectCard = ({ project, featuredWide = false, index = 0 }) => {
 
           <div className="flex flex-wrap items-start justify-between gap-2">
             <h3 className="font-display text-2xl sm:text-3xl tracking-wide uppercase text-cream group-hover:text-accent transition-colors leading-tight">
-              {project.title}
+              {isProjexly ? (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-visible:outline-none focus-visible:underline"
+                >
+                  {project.title}
+                </a>
+              ) : (
+                project.title
+              )}
             </h3>
             {project.badge && (
               <motion.span
@@ -128,6 +150,7 @@ const ProjectCard = ({ project, featuredWide = false, index = 0 }) => {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
                   className="group/btn inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-bg transition-all duration-200 hover:bg-cream hover:scale-[1.03]"
                 >
                   <span>Live Demo</span>
