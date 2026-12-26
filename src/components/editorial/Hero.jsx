@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { HERO_TAGS, PROFILE, SIGNAL_PHASES } from "../../data/portfolio";
 import HeroIdCard from "./HeroIdCard";
@@ -36,6 +36,8 @@ const ParallaxTag = ({ tag, depth, smoothX, smoothY, enabled }) => {
 
 const Hero = () => {
   const [parallaxEnabled, setParallaxEnabled] = useState(false);
+  const [isPlayingIntro, setIsPlayingIntro] = useState(false);
+  const audioRef = useRef(null);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const smoothX = useSpring(pointerX, { stiffness: 120, damping: 24 });
@@ -53,6 +55,42 @@ const Hero = () => {
       motionMq.removeEventListener?.("change", sync);
     };
   }, []);
+
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+      }
+    };
+  }, []);
+
+  const handleToggleIntro = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isPlayingIntro) {
+      audio.pause();
+      audio.currentTime = 0;
+      setIsPlayingIntro(false);
+      return;
+    }
+
+    try {
+      audio.currentTime = 0;
+      await audio.play();
+      setIsPlayingIntro(true);
+    } catch {
+      setIsPlayingIntro(false);
+    }
+  };
+
+  const handleIntroEnded = () => {
+    if (audioRef.current) {
+      audioRef.current.currentTime = 0;
+    }
+    setIsPlayingIntro(false);
+  };
 
   const handleHeroMouseMove = (e) => {
     if (!parallaxEnabled) return;
@@ -223,6 +261,48 @@ const Hero = () => {
                   ↗
                 </span>
               </a>
+              <button
+                type="button"
+                onClick={handleToggleIntro}
+                aria-pressed={isPlayingIntro}
+                aria-label={isPlayingIntro ? "Stop voice intro" : "Hear my voice intro"}
+                className={`group inline-flex items-center justify-center gap-2.5 rounded-full border px-6 py-3.5 font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] transition-all duration-200 hover:scale-[1.03] hover:-translate-y-0.5 whitespace-nowrap ${
+                  isPlayingIntro
+                    ? "border-accent bg-accent/15 text-cream shadow-[0_0_24px_-8px_rgba(255,90,31,0.7)]"
+                    : "border-cream/30 bg-surface text-cream hover:border-accent hover:text-accent"
+                }`}
+              >
+                {isPlayingIntro ? (
+                  <>
+                    <span
+                      className="inline-flex items-end gap-[3px] h-3.5"
+                      aria-hidden="true"
+                    >
+                      <span className="voice-bar voice-bar-1" />
+                      <span className="voice-bar voice-bar-2" />
+                      <span className="voice-bar voice-bar-3" />
+                      <span className="voice-bar voice-bar-4" />
+                    </span>
+                    <span>■ Stop intro</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-accent" aria-hidden="true">▶</span>
+                    <span>Hear my intro</span>
+                  </>
+                )}
+              </button>
+              <audio
+                ref={audioRef}
+                src="/voice-intro.mp3"
+                preload="metadata"
+                onEnded={handleIntroEnded}
+                onPause={() => {
+                  if (audioRef.current && audioRef.current.ended) {
+                    setIsPlayingIntro(false);
+                  }
+                }}
+              />
             </motion.div>
           </div>
 

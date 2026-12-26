@@ -33,6 +33,8 @@
     <meta property="og:image" content="https://aryansamani-portfolio.netlify.app/aryan-portrait.jpg" />
     <meta property="og:image:alt" content="Portrait of Aryan Samani" />
     <meta property="og:site_name" content="Aryan Samani" />
+    <meta name="application-name" content="Aryan Samani" />
+    <meta name="apple-mobile-web-app-title" content="Aryan Samani" />
 
     <!-- Twitter Preview -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -44,41 +46,60 @@
     <meta name="twitter:image" content="https://aryansamani-portfolio.netlify.app/aryan-portrait.jpg" />
     <meta name="twitter:image:alt" content="Portrait of Aryan Samani" />
 
-    <!-- Structured Data: JSON-LD Person Schema -->
+    <!-- Structured Data: JSON-LD WebSite & Person Schema -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Aryan Samani",
-        "url": "https://aryansamani-portfolio.netlify.app/",
-        "image": "https://aryansamani-portfolio.netlify.app/aryan-portrait.jpg",
-        "jobTitle": "AI/Cloud/IoT Developer",
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "Silver Oak University"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Ahmedabad",
-          "addressCountry": "IN"
-        },
-        "sameAs": [
-          "https://github.com/aryan4046",
-          "https://www.linkedin.com/in/aryansamani",
-          "https://www.instagram.com/aryan_ptl_03"
-        ],
-        "knowsAbout": [
-          "Python",
-          "AI/ML",
-          "Cloud",
-          "IoT",
-          "React"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Aryan Samani",
+            "alternateName": [
+              "Aryan Samani Portfolio",
+              "aryansamani-portfolio.netlify.app"
+            ],
+            "url": "https://aryansamani-portfolio.netlify.app/"
+          },
+          {
+            "@type": "Person",
+            "name": "Aryan Samani",
+            "url": "https://aryansamani-portfolio.netlify.app/",
+            "image": "https://aryansamani-portfolio.netlify.app/aryan-portrait.jpg",
+            "jobTitle": "AI/Cloud/IoT Developer",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Silver Oak University"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Ahmedabad",
+              "addressCountry": "IN"
+            },
+            "sameAs": [
+              "https://github.com/aryan4046",
+              "https://www.linkedin.com/in/aryansamani",
+              "https://www.instagram.com/aryan_ptl_03"
+            ],
+            "knowsAbout": [
+              "Python",
+              "AI/ML",
+              "Cloud",
+              "IoT",
+              "React"
+            ]
+          }
         ]
       }
     </script>
 
-    <!-- Favicon: AS Monogram -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Favicons & Web Manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Fonts: Anton, Archivo, IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

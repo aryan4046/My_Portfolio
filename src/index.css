@@ -374,6 +374,28 @@ div[id="certifications"] {
   box-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.8), 0 0 0 1.5px rgba(255, 255, 255, 0.2);
 }
 
+/* Voice intro animated sound-wave bars */
+@keyframes voiceBarBounce {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+.voice-bar {
+  display: inline-block;
+  width: 2.5px;
+  height: 14px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  transform-origin: center bottom;
+  will-change: transform;
+  animation: voiceBarBounce 0.75s ease-in-out infinite;
+}
+
+.voice-bar-1 { animation-duration: 0.68s; animation-delay: 0s; }
+.voice-bar-2 { animation-duration: 0.56s; animation-delay: -0.22s; }
+.voice-bar-3 { animation-duration: 0.74s; animation-delay: -0.42s; }
+.voice-bar-4 { animation-duration: 0.62s; animation-delay: -0.14s; }
+
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -401,7 +423,8 @@ div[id="certifications"] {
   .wave-flow-teal,
   .orbit-glow-orange,
   .orbit-glow-teal,
-  .portrait-breathe {
+  .portrait-breathe,
+  .voice-bar {
     animation: none !important;
   }
 
